@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>異世界診断</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            background-color: #e5f6ff;
+            padding: 50px 20px;
+        }
+        #intro-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border: 3px solid #3da4db;
+        }
+        #intro-container h2 {
+            color: #000000;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* 脈打つアニメーション */
+        @keyframes pulse {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(131, 199, 255, 0.7); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 25px rgba(131, 199, 255, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(131, 199, 255, 0); }
+        }
+
+        #start-button {
+            width: 90%;
+            max-width: 350px;
+            padding: 18px;
+            margin-top: 50px;
+            font-size: 1.4em;
+            background-color: #83c7ff; 
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            animation: pulse 2s infinite; /* 2秒間隔で無限ループ */
+        }
+    </style>
+</head>
+<body>
+    <h1>「異世界転生」あなたに合う職業は?</h1>
+    
+    <div id="intro-container">
+        <h2 style="color: #00b3ff;">⚔️ 異世界生活、スタートダッシュ！ 🪄</h2>
+        <p>気づいたら、あなたは剣と魔法の世界に転生しちゃった!?</p>
+        <p>さあ、ここでの新しい人生、どう生きる? 自分の適正を知っておくのはとっても大事!</p>
+        <p>この診断で、あなたの性格や行動パターンをチェックして、この世界で一番輝ける「職業」を見つけよう!</p>
+        
+        <p style="font-size: 1.2em; font-weight: bold; margin-top: 30px; color: #333;">
+            全5問の質問にサクッと答えて、あなたにピッタリの職業を発見しよう!
+        </p>
+        
+        <button id="start-button" onclick="window.location.href='questions.html'">
+            診断を開始
+        </button>
+    </div>
+</body>
+</html>

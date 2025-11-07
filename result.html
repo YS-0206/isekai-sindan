@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>診断結果</title>
+    <style>
+        body { 
+            font-family: sans-serif; /*ゴシック体*/
+            text-align: center; /*中央ぞろえ*/
+            background-color: #e5f6ff;
+        }
+        h1 {
+            color: #333;
+        }
+
+        .job-image {
+            max-width: 200px; /* 画像の最大幅 */
+            width: auto; /* 幅を自動調整 */
+            height: auto; /* 高さを自動調整 */
+            margin: 20px auto; /* 上下の余白と中央揃え */
+            display: block; /* ブロック要素にして中央揃えを可能にする */
+            border-radius: 10px; /* 角を少し丸く */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 軽い影 */
+        }
+        
+        #result-display { 
+            margin-top: 40px; /*上側余白*/
+            margin-bottom: 15px;
+            font-size: 40px; 
+            color: #3da4db; 
+            font-weight: bold;
+        }
+
+        /*改行あり*/
+        .job-description {
+            white-space: pre-wrap; 
+        }
+
+        .job-title {
+            display: inline-block; /* 背景色を文字の幅に合わせる */
+            font-size: 1.5em; /* 少し大きく */
+            margin-top: 15px; /*上側余白*/
+            margin-bottom: 15px;
+            font-weight: bold; 
+            color: white;
+            background-color: #3da4db;
+            padding: 4px 8px; /* 内側の余白 */
+            border-radius: 5px; /* 角を少し丸く */
+            margin-top: 5px; /* job-nameとの間に少しスペースを空ける */
+        }
+
+        /* 初期ステータス表のスタイル (新規) */
+        .job-stats {
+            width: 90%;
+            max-width: 350px;
+            margin: 20px auto 40px;
+            border-collapse: collapse;
+            font-size: 1em;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .job-stats caption {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #00b3ff;
+            font-size: 1.2em;
+        }
+
+        .job-stats th, .job-stats td {
+            border: 1px solid #3da4db;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .job-stats th {
+            background-color: #83c7ff;
+            color: white;
+        }
+
+        /* 説明と次の職業ブロックの間を広げる */
+        .job-entry {
+            margin-bottom: 40px; /* 画面中央に配置されるように最大幅を設定 (任意) */          
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 10px;
+        }
+        /* /初期ステータス表のスタイル */
+
+        #restart-button {
+            width: 70%; 
+            min-width: 200px;
+            max-width: 300px;
+            padding: 15px;
+            margin: 50px auto;
+            font-size: 1.3em;
+            background-color: #75cddd;
+            color: rgb(255, 255, 255);
+            border: none;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        /* スローガンのためのCSSクラスを<style>タグに追加 */
+        .job-slogan {
+        color: #00b3ff; /* 濃い青色 */
+        font-size: 1.5em; /* PCでも目立つサイズ */
+        font-weight: bold;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>あなたの異世界での適職は...</h1>
+    <div id="result-display"></div>
+    <div id="job-descriptions-container"></div>
+    <button id="restart-button">診断をもう一度する</button>
+
+    <script>
+        // sessionStorageからJSON文字列として保存された結果配列を取得
+        const finalJobsJson = sessionStorage.getItem('finalJobs'); 
+        const jobDescriptionsDataJson = sessionStorage.getItem('jobDescriptionsData');
+        
+        let finalJobs = [];
+        let allJobDescriptions = {};
+
+        // 職業ごとの初期ステータスを定義 (新規追加)
+        const jobInitialStats = {
+            '剣術士⚔️': { '力': 'S', '体力': 'B', '魔力': 'C', '速さ': 'A' },
+            '護術士🛡️': { '力': 'B', '体力': 'S', '魔力': 'D', '速さ': 'C' },
+            '聖導士✨': { '力': 'D', '体力': 'B', '魔力': 'A', '速さ': 'C' },
+            '弓術士🏹': { '力': 'A', '体力': 'C', '魔力': 'B', '速さ': 'S' },
+            '魔導士🪄': { '力': 'C', '体力': 'D', '魔力': 'S', '速さ': 'B' }
+        };
+        // ... (既存の try-catch ブロックが続く) ...
+
+        // ステータス表を生成するヘルパー関数 (新規)
+        function createStatsTable(stats) {
+            let html = '<table class="job-stats"><caption>初期ステータス</caption><tr><th>ステータス</th><th>値</th></tr>';
+            for (const stat in stats) {
+                html += `<tr><td>${stat}</td><td>${stats[stat]}</td></tr>`;
+            }
+            html += '</table>';
+            return html;
+        }
+
+        //職業に関するデータ（職業名と説明）」を、プログラム内で使えるデータ構造（配列やオブジェクト）に変換する処理
+        try {
+            finalJobs = JSON.parse(finalJobsJson || '[]');
+            
+            allJobDescriptions = JSON.parse(jobDescriptionsDataJson || '{}');
+
+        } catch (e) {
+            console.error('結果データの解析に失敗しました:', e);
+            finalJobs = [];
+            allJobDescriptions = {};
+        }
+
+        const resultDisplay = document.getElementById('result-display'); 
+        const descriptionContainer = document.getElementById('job-descriptions-container');
+        let resultText = '';
+        
+        if (finalJobs.length === 1) { // 1つの職種のみの場合
+            resultText = finalJobs[0]; 
+        } else if (finalJobs.length > 1) {  // 複数の職種が同点の場合 (A、B、またはC の形式で表示)
+            const lastJob = finalJobs[finalJobs.length - 1];
+            const initialJobs = finalJobs.slice(0, finalJobs.length - 1);
+            resultText = initialJobs.join('、') + ' または ' + lastJob;
+        } else { // データがない場合（異常時）
+            resultText = '結果がありませんでした。';
+        }
+
+        // 最終的な職種名を表示
+        resultDisplay.innerHTML = `「${resultText}」`;
+
+        // 職種名と説明を全て表示
+        finalJobs.forEach((jobName) => {
+            // jobInfoは { title: '役割：...', description: '...' } の形式
+            const jobInfo = allJobDescriptions[jobName]; 
+            const stats = jobInitialStats[jobName] || {}; // ステータスを取得
+
+            if (jobInfo && jobInfo.title && jobInfo.description) {
+                // シンプルな説明ブロック要素を作成
+                const entry = document.createElement('div');
+                entry.className = 'job-entry';
+                
+                const jobHeaderAndSlogan = `
+                    <div class="job-header-text">
+                    <p class="job-slogan">${jobInfo.slogan || ''}</p>
+                    </div>
+                `;
+
+                const imageHtml = jobInfo.imageUrl ? `<img src="${jobInfo.imageUrl}" alt="${jobName}のイメージ" class="job-image">` : '';
+
+                const statsTableHtml = createStatsTable(stats); // ステータス表のHTMLを生成
+
+                entry.innerHTML = `
+                    ${jobHeaderAndSlogan}
+                    <div class="job-title">${jobInfo.title}</div> 
+                    ${imageHtml} 
+                    ${statsTableHtml} 
+                    <p class="job-description">${jobInfo.description}</p>
+                `;
+                descriptionContainer.appendChild(entry);
+            }
+        });
+
+        const restartButton = document.getElementById('restart-button');
+
+        // 2. ボタンがクリックされたときの処理を設定
+        if (restartButton) {
+            restartButton.addEventListener('click', () => {
+
+            window.location.href = 'questions.html'; 
+    });
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>異世界診断</title>
+    <style>
+        body {
+            font-family: sans-serif; /*ゴシック体*/
+            text-align: center; /*中央ぞろえ*/
+            background-color: #e5f6ff;
+        }
+
+        .question {
+            margin-bottom: 20px; /*下側余白*/
+            margin-top: 40px; /*上側余白*/
+            font-size: 1.2em; /*デフォルト親要素は16px*/
+            font-weight: bold; /*太字*/
+            text-align: center;
+        }
+
+        /*ラジオボタンを非表示にする*/
+        input[type="radio"] {
+            display: none;
+        }
+
+        /*ラジオボタンのスタイル*/
+        input[type="radio"]+label {
+            display: block; /* 縦に並べる */
+            width: 90%; /*横幅の制御*/
+            max-width: 450px;
+            padding: 12px; /*内側の余白*/
+            margin: 10px auto; /*autoは中央寄せ*/
+            font-size: 1em;
+            background-color: #a6d6ec;
+            color: black; /*文字の色*/
+            border: none;
+            border-radius: 20px; /*角を丸く*/
+            text-align: center;
+            cursor: pointer;/*マウスポインター*/
+            transition: all 0.2s ease-out;/* クリックを滑らかにするため追加 */
+        }
+        
+        /*選択されたら視覚的なフィードバックを追加*/
+        input[type="radio"]:checked+label {
+            background-color: #3da4db;
+            font-weight: bold; /*太字*/
+            transform: scale(1.02);/* 選択されたとき、少しサイズを拡大 */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 影を追加して、浮き上がったように見せる */
+            background-color: #3da4db;
+            font-weight: bold;
+            color: white; /* 選択時の文字色を白にするとより見やすい */
+        }
+
+        #check-button {
+            width: 70%; 
+            min-width: 200px;
+            max-width: 300px;
+            padding: 15px;
+            margin: 70px auto;
+            font-size: 1.3em;
+            background-color: #75cddd;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        #result-area {
+            margin-top: 20px;
+            font-size: 30px;
+            color: black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>「異世界転生」あなたに合う職業は?</h1>
+    <div id="quiz-container">
+
+        <p class="question">Q1. 冒険の旅で、あなたの行動の源になるものは?</p>
+        <input type="radio" name="q1" id="q1a" value="A"> <label for="q1a">A. 自己の限界突破!絶え間なく己を鍛え上げ、最強の道を突き進むこと!</label>
+        <input type="radio" name="q1" id="q1b" value="B"> <label for="q1b">B. 信頼の防壁!仲間を危険に晒さず、自分が最後の砦として立ち続けること!</label>
+        <input type="radio" name="q1" id="q1c" value="C"> <label for="q1c">C. 希望の担い手!荒廃した世界に愛と慈悲をもたらし、人々の心を救うこと!</label>
+        <input type="radio" name="q1" id="q1d" value="D"> <label for="q1d">D. 冷徹な観察眼!戦いにおけるすべての可能性を予測し、完璧な勝利を収めること!</label>
+        <input type="radio" name="q1" id="q1e" value="E"> <label for="q1e">E. 理の探求者!古の知識と未知の魔力を習得し、世界の構造そのものを変えること!</label>
+
+        <p class="question">Q2. 初めて訪れる街で、地図も情報もない場合、あなたはまずどうする?</p>
+        <input type="radio" name="q2" id="q2a" value="A"> <label for="q2a">A. まずは中央広場へ!行動あるのみ、目立つ場所で情報を掴む!</label>
+        <input type="radio" name="q2" id="q2b" value="B"> <label for="q2b">B. 宿を探して拠点を確保!準備を整えるのが安全への第一歩だ!</label>
+        <input type="radio" name="q2" id="q2c" value="C"> <label for="q2c">C. 誰かに話しかける!困っていそうな人がいれば助け、情報を集める!</label>
+        <input type="radio" name="q2" id="q2d" value="D"> <label for="q2d">D. 高台に登る!街の全体像を把握し、論理的に構造を分析する!</label>
+        <input type="radio" name="q2" id="q2e" value="E"> <label for="q2e">E. 図書館へ直行!街の歴史や伝承から、秘密の手がかりを探す!</label>
+
+        <p class="question">Q3. 新しいスキルを覚えるならどれ?</p>
+        <input type="radio" name="q3" id="q3a" value="A"> <label for="q3a">A. 自分自身の攻撃力や速度をアップさせ、戦闘力が大幅にアップするスキル</label>
+        <input type="radio" name="q3" id="q3b" value="B"> <label for="q3b">B. 敵の注意を引きつけ、ダメージを軽減するスキル</label>
+        <input type="radio" name="q3" id="q3c" value="C"> <label for="q3c">C. 状態異常や戦闘不能を治す、治癒・蘇生スキル</label>
+        <input type="radio" name="q3" id="q3d" value="D"> <label for="q3d">D. 仲間全体の攻撃力や防御力を底上げし、敵を妨害する補助スキル。</label>
+        <input type="radio" name="q3" id="q3e" value="E"> <label for="q3e">E. 大量の敵に大ダメージを与える範囲攻撃スキル</label>
+    
+        <p class="question">Q4. 戦闘中、最高の瞬間は?</p>
+        <input type="radio" name="q4" id="q4a" value="A"> <label for="q4a">A. 最大限の力で、強敵を打ち倒したとき!</label>
+        <input type="radio" name="q4" id="q4b" value="B"> <label for="q4b">B. 強敵の攻撃を受け止め、仲間を守りきったとき!</label>
+        <input type="radio" name="q4" id="q4c" value="C"> <label for="q4c">C. 仲間を負傷状態から回復させたとき!</label>
+        <input type="radio" name="q4" id="q4d" value="D"> <label for="q4d">D. 自分のサポートで、戦況が有利に傾いたとき!</label>
+        <input type="radio" name="q4" id="q4e" value="E"> <label for="q4e">E. 広範囲魔法で、大量の敵を倒したとき!</label>
+
+        <p class="question">Q5. チームがピンチ!あなたが取る行動は?</p>
+        <input type="radio" name="q5" id="q5a" value="A"> <label for="q5a">A. 強敵を最大火力で撃破し、強行突破!</label>
+        <input type="radio" name="q5" id="q5b" value="B"> <label for="q5b">B. 仲間の盾となり、仲間を守り切る!</label>
+        <input type="radio" name="q5" id="q5c" value="C"> <label for="q5c">C. 仲間のHP回復や蘇生をし、体勢を立て直す!</label>
+        <input type="radio" name="q5" id="q5d" value="D"> <label for="q5d">D. 敵を妨害し、仲間が体勢を立て直せるよう支援!</label>
+        <input type="radio" name="q5" id="q5e" value="E"> <label for="q5e">E. 最大火力の広範囲魔法攻撃を放ち、敵を一掃!</label>
+    </div>
+
+    <button id="check-button" onclick="calculateResult()">結果を見る</button>
+    <div id="result-area"></div>
+
+    <script>
+        //各職業の点数0で初期化
+        const job = {
+            '剣術士⚔️': 0,
+            '護術士🛡️': 0,
+            '聖導士✨': 0,
+            '弓術士🏹': 0,
+            '魔導士🪄': 0
+        }
+
+        //職業の説明
+        const jobDescriptions = {
+            '剣術士⚔️': {
+                slogan: '迷宮を切り開く、前衛の星！',
+                title: '役割：アタッカー',
+                description: '目標を見つけたら、【すぐに行動を起こして結果を出す、フットワークの軽さ】が魅力!\n\n「やってみよう!」という【熱い気持ちと決断力】で、難しい局面も突破できちゃうんだ。\n\n【前に進むことを恐れない】、エネルギッシュなキミにぴったりの役割!',
+                imageUrl: 'attacker.png' 
+            },
+            '護術士🛡️': {
+                slogan: '鉄壁の守護者、命を預ける最後の砦！',
+                title: '役割：ディフェンダー',
+                description: 'チームの安定を一番に考える、【献身的で頼もしい守り人】タイプ!\n\n周りの人への【思いやりと責任感】が強くて、みんなが安心して動ける場所を作れるんだ。\n\n【信頼と包容力】でチームを支える、キミの存在が勝利の鍵だ!',
+                imageUrl: 'defender.png'
+            },
+            '聖導士✨': {
+                slogan: '光と慈愛で、仲間を導く癒やしの天使！',
+                title: '役割：ヒーラー',
+                description: '人の心の機微がよくわかる、【共感力に溢れたムードメーカー】だね!\n\n【優しい心とポジティブな影響】で、落ち込んだ人の気持ちをパッと明るく変えられる。\n\n【調和を生み出す才能】を持つキミは、チームに欠かせない癒やしの存在!',
+                imageUrl: 'healer.png'
+            }, 
+            '弓術士🏹': {
+                slogan: '冷静な分析力で、戦局を支配する軍師！',
+                title: '役割：サポーター',
+                description: '戦況全体を把握して、【論理的にベストな方法を見つけ出す知性派】!\n\n一歩引いた【広い視野と冷静さ】で、誰も気づかないミスやチャンスを見つけられるんだ。\n\n【頭の回転が速い】キミだからこそ、チームを勝利へ導ける!',
+                imageUrl: 'supporter.png'
+            },
+            '魔導士🪄': {
+                slogan: '世界の理を書き換える、叡智の魔術師！',
+                title: '役割：キャスター',
+                description: '【深い知識と枠にとらわれない発想】で、いつも新しいものを生み出すクリエイタータイプ!\n\n【探求心と好奇心】を爆発させて、周りの常識を塗り替えるようなアイデアを実現しちゃう。\n\n【変化を楽しむチャレンジ精神】を持つキミにぴったりの役割!',
+                imageUrl: 'wizard.png'
+            }
+        };
+
+        const totalQuestions = 5; // 質問の総数
+        const resultArea = document.getElementById('result-area'); // resultAreaをここで取得
+
+        //結果を見るのボタンが押されたときに実行される関数
+        function calculateResult() {
+            // リセット
+            for (let key in job) {
+                job[key] = 0;
+            }
+
+            resultArea.innerHTML = ''; // 前回の結果やメッセージをクリア
+
+            let selectedCount = 0; // 選択された質問の数をカウント
+
+            // 各質問の回答を取得
+            for (let i = 1; i <= totalQuestions; i++) {
+                //選択されたラジオボタンを探して取得
+                const selectedOption = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selectedOption) {
+                    selectedCount++; // 選択されていればカウントを増やす
+                    const answer = selectedOption.value;
+                    switch (answer) {
+                        case 'A':
+                            job['剣術士⚔️']++;
+                            break;
+                        case 'B':
+                            job['護術士🛡️']++;
+                            break;
+                        case 'C':
+                            job['聖導士✨']++;
+                            break;
+                        case 'D':
+                            job['弓術士🏹']++;
+                            break;
+                        case 'E':
+                            job['魔導士🪄']++;
+                            break;
+                    }
+                }
+            }
+
+            if (selectedCount < totalQuestions) {
+                alert('⚠️全ての質問に回答してください!'); // ダイアログボックス
+                return;
+            }
+
+            // 最大点数を求める
+            let maxScore = -1;
+            const allScores = Object.values(job);
+            if (allScores.length > 0) {
+                maxScore = Math.max(...allScores);
+            }
+
+            // 最大点数に合致する職種をすべて収集する
+            const maxJobs = [];
+            for (const jobName in job) {
+                if (job[jobName] === maxScore && maxScore > 0) {
+                    maxJobs.push(jobName);
+                }
+            }
+           
+            sessionStorage.setItem('finalJobs', JSON.stringify(maxJobs)); // 結果をJSON文字列に変換してsessionStorageに保存
+
+            sessionStorage.setItem('jobDescriptionsData', JSON.stringify(jobDescriptions)); // 複数の職種が入った配列を保存
+
+            window.location.href = 'result.html'; // 次のページへ遷移
+
+
+        }
+    </script>
+</body>
+
+</html>
